@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HASHIRA SENSIX — Sensibilidade FF</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #2E0854, #4B0082, #8A2BE2);
+            min-height: 100vh;
+            padding: 15px;
+            color: #fff;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #C77DFF;
+        }
+        h1 {
+            font-size: 1.6rem;
+            color: #E0AAFF;
+            text-shadow: 0 0 15px #9D4EDD;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: #C77DFF;
+            font-size: 0.85rem;
+        }
+        /* 🏠 MENU PRINCIPAL */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .menu-btn {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid #9D4EDD;
+            border-radius: 12px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .menu-btn:hover {
+            border-color: #E0AAFF;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(157, 78, 221, 0.3);
+        }
+        .menu-btn span {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #E0AAFF;
+        }
+        /* 📂 TELAS */
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .back-btn {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid #9D4EDD;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+        }
+        .card {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+            border: 1px solid #9D4EDD;
+        }
+        h2 {
+            color: #E0AAFF;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        select, button {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.95rem;
+            margin: 8px;
+            width: 90%;
+            max-width: 320px;
+        }
+        select {
+            background: #10002B;
+            color: #fff;
+            border: 1px solid #9D4EDD;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #9D4EDD, #C77DFF);
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 12px #C77DFF;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            display: none;
+        }
+        .result.show {
+            display: block;
+        }
+        .value-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            border-bottom: 1px solid #9D4EDD30;
+        }
+        .value-name { color: #E0AAFF; }
+        .value-num { color: #FFD60A; font-weight: bold; }
+        .dpi-tag {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 12px;
+            background: #FFD60A;
+            color: #000;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th, td {
+            padding: 7px 5px;
+            text-align: left;
+            border-bottom: 1px solid #9D4EDD40;
+        }
+        th {
+            color: #C77DFF;
+        }
+        td:last-child, td:nth-child(2), td:nth-child(3) {
+            text-align: center;
+            font-weight: bold;
+            color: #FFD60A;
+        }
+        .optimize-item {
+            padding: 10px;
+            margin: 6px 0;
+            background: rgba(0,0,0,0.3);
+            border-radius: 6px;
+            border-left: 3px solid #9D4EDD;
+            font-size: 0.9rem;
+        }
+        .optimize-item span {
+            color: #FFD60A;
+            font-weight: bold;
+        }
+        .slow-fix { border-left-color: #00FF88; }
+        .fps-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        .fps-btn {
+            width: 100px;
+            background: linear-gradient(135deg, #FFD60A, #FF9500);
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .fps-btn.active {
+            box-shadow: 0 0 15px #FFD60A;
+            transform: scale(1.05);
+        }
+        .fps-guide {
+            margin-top: 15px;
+            display: none;
+        }
+        .fps-guide.show {
+            display: block;
+        }
+        .tag {
+            display: inline-block;
+            background: #9D4EDD;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        .famous-card {
+            background: rgba(157, 78, 221, 0.2);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 8px 0;
+            border-left: 3px solid #FFD60A;
+        }
+        .famous-name {
+            color: #FFD60A;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            padding: 15px;
+            color: #C77DFF;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ HASHIRA SENSIX</h1>
+            <p class="subtitle">Sensibilidade • Otimização • FPS — Tudo em um só lugar</p>
+        </header>
+
+        <!-- 🏠 TELA PRINCIPAL -- MENU -->
+        <div id="tela-inicial" class="screen active">
+            <div class="menu-grid">
+                <div class="menu-btn" onclick="abrirTela('gerador')">
+                    🎯<span>Gerar Sensi</span>
+                </div>
+                <div class="menu-btn" onclick="abrirTela('tabelas')">
+                    📊<span>Todas as Sensis</span>
+                </div>
+                <div class="menu-btn" onclick="abrirTela('famosos')">
+                    ⭐<span>Sensi dos Famosos</span>
+                </div>
+                <div class="menu-btn" onclick="abrirTela('otimizador')">
+                    ⚙️<span>Otimizar Celular</span>
+                </div>
+                <div class="menu-btn" onclick="abrirTela('fps')">
+                    🖥️<span>Desbloquear FPS</span>
+                </div>
+                <div class="menu-btn" onclick="abrirTela('boneco')">
+                    🏃<span>Boneco Lento</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🎯 TELA: GERADOR DE SENSIBILIDADE -->
+        <div id="gerador" class="screen">
+            <button class="back-btn" onclick="voltar()">← Voltar ao Menu</button>
+            <div class="card" style="text-align:center;">
+                <h2>🎯 Escolha Seu Celular</h2>
+                <p style="margin-bottom:10px; color:#C77DFF;">Selecione e gere sua sensibilidade!</p>
+                
+                <select id="celularTipo">
+                    <option value="">📱 Selecione seu aparelho 👇</option>
+                    <optgroup label="📲 SAMSUNG">
+                        <option value="samsung-a0x">Samsung A02 / A03 / A04 / A05</option>
+                        <option value="samsung-a1x">Samsung A10–A15</option>
+                        <option value="samsung-a2x">Samsung A20–A25</option>
+                        <option value="samsung-a3x">Samsung A30–A35</option>
+                        <option value="samsung-a5x">Samsung A50–A55</option>
+                        <option value="samsung-s20">Samsung S20 / S20 FE</option>
+                        <option value="samsung-s21">Samsung S21 / S21 FE</option>
+                        <option value="samsung-s22">Samsung S22 / S22+ / Ultra</option>
+                        <option value="samsung-s23">Samsung S23 / S23+ / Ultra</option>
+                        <option value="samsung-s24">Samsung S24 / S24+ / Ultra</option>
+                        <option value="samsung-note">Samsung Note 20 / 20 Ultra</option>
+                    </optgroup>
+                    <optgroup label="🍎 iPHONE">
+                        <option value="iphone-antigo">iPhone 8 / SE / X</option>
+                        <option value="iphone-meio">iPhone 11 / 12 / 13 / 14</option>
+                        <option value="iphone-novo">iPhone 15 / 15 Pro / 16+</option>
+                    </optgroup>
+                    <optgroup label="📱 XIAOMI / REDMI / POCO">
+                        <option value="xiaomi-lite">Redmi 9 / 9A / 9C / 10A / 10C</option>
+                        <option value="xiaomi-mid">Redmi Note 10 / 11 / 12 / 13</option>
+                        <option value="xiaomi-poco">Poco X3 / X4 / X5 / F5</option>
+                    </optgroup>
+                    <optgroup label="📲 MOTOROLA">
+                        <option value="moto-g">Moto G8–G84</option>
+                        <option value="moto-edge">Moto Edge 30–50</option>
+                    </optgroup>
+                    <optgroup label="📱 ANDROID GERAL">
+                        <option value="android-pequeno">Android — Tela pequena</option>
+                        <option value="android-medio">Android — Tela média</option>
+                        <option value="android-grande">Android — Tela grande</option>
+                    </optgroup>
+                </select>
+                
+                <br>
+                
+                <button class="btn-primary" onclick="gerarSensibilidade()">✨ GERAR MINHA SENSIBILIDADE</button>
+                
+                <div id="resultado" class="result">
+                    <h3 style="color:#E0AAFF; margin-bottom:10px;">✅ Sua Sensibilidade Pronta!</h3>
+                    <div id="valores"></div>
+                    <div id="dpi-info"></div>
+                    <p style="margin-top:10px; font-size:0.8rem; color:#C77DFF;">💡 Ajuste 3-5 pontos conforme seu estilo!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📊 TELA: TODAS AS SENSIBILIDADES -->
+        <div id="tabelas" class="screen">
+            <button class="back-btn" onclick="voltar()">← Voltar ao Menu</button>
+            
+            <div class="card">
+                <h2>📐 Resoluções Recomendadas</h2>
+                <table>
+                    <tr><th>Aparelho</th><th>Resolução</th></tr>
+                    <tr><td>Pequenos</td><td>720 × 1280</td></tr>
+                    <tr><td>Médios</td><td>1080 × 1920 ⭐</td></tr>
+                    <tr><td>Grandes</td><td>1440 × 2960</td></tr>
+                    <tr><td>iPhone 8/SE</td><td>750 × 1334</td></tr>
+                    <tr><td>iPhone X+</td><td>1125 × 2436</td></tr>
+                    <tr><td>Samsung S/Note</td><td>1440 × 3200</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>📱 Android — Tabela Completa</h2>
+                <table>
+                    <tr><th>Configuração</th><th>Baixo</th><th>Médio</th><th>Alto</th></tr>
+                    <tr><td>Geral</td><td>95</td><td>98</td><td>100</td></tr>
+                    <tr><td>Ponto Vermelho</td><td>88</td><td>92</td><td>96</td></tr>
+                    <tr><td>Mira 2x</td><td>85</td><td>90</td><td>94</td></tr>
+                    <tr><td>Mira 4x</td><td>80</td><td>86</td><td>91</td></tr>
+                    <tr><td>Sniper</td><td>45</td><td>50</td><td>58</td></tr>
+                    <tr><td>Câmera 360°</td><td>60</td><td>68</td><td>75</td></tr>
+                </table>
+                <div style="margin-top:10px;">
+                    <strong>DPI:</strong>
+                    <span class="tag">Pequeno: 360–400</span>
+                    <span class="tag">Médio: 411–450</span>
+                    <span class="tag">Grande: 480–580</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📲 Samsung — Tabela Completa</h2>
+                <table>
+                    <tr><th>Configuração</th><th>A-Series</th><th>S-Series</th><th>Note/Z</th></tr>
+                    <tr><td>Geral</td><td>96</td><td>98</td><td>100</td></tr>
+                    <tr><td>Ponto Vermelho</td><td>90</td><td>93</td><td>95</td></tr>
+                    <tr><td>Mira 2x</td><td>88</td><td>91</td><td>93</td></tr>
+                    <tr><td>Mira 4x</td><td>84</td><td>87</td><td>90</td></tr>
+                    <tr><td>Sniper</td><td>48</td><td>52</td><td>55</td></tr>
+                    <tr><td>Câmera 360°</td><td>65</td><td>70</td><td>72</td></tr>
+                </table>
+                <div style="margin-top:10px;">
+                    <strong>DPI:</strong>
+                    <span class="tag">A: 450–500</span>
+                    <span class="tag">S: 500–550</span>
+                    <span class="tag">Note: 550–600</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🍎 iPhone — Tabela Completa</h2>
+                <table>
+                    <tr><th>Configuração</th><th>8/SE/X</th><th>11–14</th><th>15–16+</th></tr>
+                    <tr><td>Geral</td><td>90</td><td>95</td><td>100</td></tr>
+                    <tr><td>Ponto Vermelho</td><td>85</td><td>90</td><td>94</td></tr>
+                    <tr><td>Mira 2x</td><td>82</td><td>88</td><td>92</td></tr>
+                    <tr><td>Mira 4x</td><td>78</td><td>84</td><td>89</td></tr>
+                    <tr><td>Sniper</td><td>42</td><td>48</td><td>55</td></tr>
+                    <tr><td>Câmera 360°</td><td>55</td><td>62</td><td>70</td></tr>
+                  </table>
+                  

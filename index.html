@@ -39,7 +39,6 @@
             color: #C77DFF;
             font-size: 0.85rem;
         }
-        /* 🏠 MENU PRINCIPAL */
         .menu-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -66,7 +65,6 @@
             font-size: 0.9rem;
             color: #E0AAFF;
         }
-        /* 📂 TELAS */
         .screen {
             display: none;
             animation: fadeIn 0.4s ease-out;
@@ -247,7 +245,6 @@
             <p class="subtitle">Sensibilidade • Otimização • FPS — Tudo em um só lugar</p>
         </header>
 
-        <!-- 🏠 TELA PRINCIPAL -- MENU -->
         <div id="tela-inicial" class="screen active">
             <div class="menu-grid">
                 <div class="menu-btn" onclick="abrirTela('gerador')">
@@ -271,7 +268,6 @@
             </div>
         </div>
 
-        <!-- 🎯 TELA: GERADOR DE SENSIBILIDADE -->
         <div id="gerador" class="screen">
             <button class="back-btn" onclick="voltar()">← Voltar ao Menu</button>
             <div class="card" style="text-align:center;">
@@ -313,11 +309,8 @@
                         <option value="android-grande">Android — Tela grande</option>
                     </optgroup>
                 </select>
-                
                 <br>
-                
                 <button class="btn-primary" onclick="gerarSensibilidade()">✨ GERAR MINHA SENSIBILIDADE</button>
-                
                 <div id="resultado" class="result">
                     <h3 style="color:#E0AAFF; margin-bottom:10px;">✅ Sua Sensibilidade Pronta!</h3>
                     <div id="valores"></div>
@@ -327,7 +320,6 @@
             </div>
         </div>
 
-        <!-- 📊 TELA: TODAS AS SENSIBILIDADES -->
         <div id="tabelas" class="screen">
             <button class="back-btn" onclick="voltar()">← Voltar ao Menu</button>
             
@@ -392,5 +384,14 @@
                     <tr><td>Mira 4x</td><td>78</td><td>84</td><td>89</td></tr>
                     <tr><td>Sniper</td><td>42</td><td>48</td><td>55</td></tr>
                     <tr><td>Câmera 360°</td><td>55</td><td>62</td><td>70</td></tr>
-                  </table>
-                  
+                </table>
+            </div>
+        </div>
+
+        <div id="famosos" class="screen">
+            <button class="back-btn" onclick="voltar()">← Voltar ao Menu</button>
+            <h2>⭐ Sensi dos Famosos</h2>
+            <div class="famous-card">
+                <div class="famous-name">🎮 Nobru</div>
+                <div>Geral: 98 | Mira
+                    
